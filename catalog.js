@@ -147,5 +147,7 @@ $('cacheCatalog').addEventListener('click',async()=>{
     msg.textContent=`${ok}/${folders.length} secciones cargadas; ${cached}/${folders.length} guardadas en este navegador.`+(errors.length?' No se pudieron cargar: '+errors.join(', ')+'. Puedes reintentar.':'')+(cached<ok?' El navegador no permitió guardar todos los datos de forma persistente.':' Los datos se conservan mientras el navegador no borre su almacenamiento.');
   }finally{b.disabled=false}
 });
+// Shared read-only catalogue interface for equipment.
+window.TeyvatCatalog=Object.freeze({load,records,personalId,picture,normalize});
 // Load the catalogue on demand; the 14 original entries work without it.
 })();
